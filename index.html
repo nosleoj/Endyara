@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ENDYARA MARQUES | ADVOCACIA</title>
+    
+    <link rel="icon" type="image/png" href="https://br.freepik.com/imagem-ia-premium/lustre-de-tecnologia-de-lampada-em-escala-png_414025762.htm#fromView=keyword&page=1&position=7&uuid=5d6d6913-cbef-40d5-86e4-a3561184e302&query=Balanca+justica">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #e0e5ec;
+            --primary: #2d3436;
+            --accent: #bc13fe;
+            --outer-shadow: 6px 6px 12px #b8b9be, -6px -6px 12px #ffffff;
+            --inner-shadow: inset 4px 4px 8px #b8b9be, inset -4px -4px 8px #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body, html { 
+            background: var(--bg);
+            color: var(--primary);
+            font-family: 'Space Grotesk', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        canvas { position: fixed; inset: 0; z-index: 1; opacity: 0.3; pointer-events: none; }
+
+        .menu-btn {
+            position: fixed; top: 20px; left: 20px;
+            width: 50px; height: 50px; border-radius: 12px;
+            background: var(--bg); box-shadow: var(--outer-shadow);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            cursor: pointer; z-index: 2000; gap: 5px;
+        }
+        .bar { width: 22px; height: 3px; background: var(--accent); border-radius: 2px; }
+
+        .side-menu {
+            position: fixed; top: 0; left: -100%; width: 85%; height: 100%;
+            background: var(--bg); z-index: 1999; transition: 0.4s;
+            box-shadow: 10px 0 30px rgba(0,0,0,0.1);
+            padding: 90px 25px;
+        }
+        .side-menu.active { left: 0; }
+        .menu-item {
+            display: block; padding: 18px; margin-bottom: 12px;
+            border-radius: 15px; box-shadow: var(--outer-shadow);
+            text-decoration: none; color: var(--primary);
+            font-family: 'Syncopate', sans-serif; font-size: 0.75rem; font-weight: 700;
+        }
+
+        .app-interface {
+            position: relative; z-index: 10;
+            display: flex; flex-direction: column; padding: 20px;
+            min-height: 100vh;
+        }
+
+        .header-hud { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+        .logo-box {
+            padding: 10px 15px; border-radius: 12px;
+            background: var(--bg); box-shadow: var(--outer-shadow);
+            font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: 0.6rem; color: var(--accent);
+        }
+
+        .hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .balanca-wrap {
+            width: 150px; height: 150px; margin-bottom: 25px;
+            border-radius: 50%; background: var(--bg); box-shadow: var(--outer-shadow);
+            display: flex; justify-content: center; align-items: center;
+        }
+        
+        /* ÍCONE DA BALANÇA CORRIGIDO */
+        .balanca-img { width: 100%; height: 100%; object-fit: contain; animation: float 4s infinite ease-in-out; }
+        
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        h1 { font-family: 'Syncopate', sans-serif; font-size: 1.6rem; margin-bottom: 30px; text-align: center; letter-spacing: 2px; }
+
+        .categories { display: grid; grid-template-columns: 1fr; gap: 15px; width: 100%; margin-bottom: 110px; }
+        .card-neu { background: var(--bg); padding: 20px; border-radius: 20px; box-shadow: var(--outer-shadow); transition: 0.2s; }
+        .card-neu h3 { font-family: 'Syncopate', sans-serif; font-size: 0.9rem; color: var(--accent); margin-bottom: 8px; }
+        .card-neu p { font-size: 0.85rem; color: #636e72; }
+
+        .btn-wa-container {
+            position: fixed; bottom: 20px; right: 20px;
+            width: 85px; height: 85px;
+            display: flex; justify-content: center; align-items: center;
+            z-index: 1000;
+        }
+        .neon-border {
+            position: absolute; width: 100%; height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #00f2fe, #bc13fe, #25d366, #ff0055);
+            background-size: 400%;
+            animation: neonRotate 8s linear infinite;
+            filter: blur(5px);
+            opacity: 0.8;
+        }
+        @keyframes neonRotate {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .btn-wa {
+            position: relative; width: 75px; height: 75px;
+            border-radius: 50%; background: var(--bg);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-decoration: none; box-shadow: var(--inner-shadow);
+        }
+        .btn-wa i { font-size: 2rem; color: #25d366; }
+        .btn-wa span { font-size: 0.45rem; color: var(--primary); font-weight: 800; margin-top: 2px; }
+
+        .detail-view { display: none; padding-bottom: 100px; animation: fadeIn 0.4s ease; }
+        .text-block { background: var(--bg); padding: 25px; border-radius: 25px; box-shadow: var(--outer-shadow); margin-bottom: 20px; }
+        .text-block h2 { font-family: 'Syncopate', sans-serif; font-size: 1.1rem; color: var(--accent); margin-bottom: 15px; }
+
+        @media (min-width: 768px) {
+            .categories { grid-template-columns: repeat(2, 1fr); }
+            .app-interface { padding: 40px 15%; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas"></canvas>
+
+    <div class="menu-btn" onclick="toggleMenu()">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+    </div>
+
+    <nav class="side-menu" id="sideMenu">
+        <a href="#" class="menu-item" onclick="showHome()">INÍCIO</a>
+        <a href="#" class="menu-item" onclick="showDetail('sobre')">SOBRE ENDYARA</a>
+        <a href="#" class="menu-item" onclick="showDetail('civil')">DIREITO CIVIL</a>
+        <a href="#" class="menu-item" onclick="showDetail('familia')">DIREITO DE FAMÍLIA</a>
+        <a href="#" class="menu-item" onclick="showDetail('trabalhista')">DIREITO TRABALHISTA</a>
+        <a href="#" class="menu-item" onclick="showDetail('criminal')">DIREITO CRIMINAL</a>
+    </nav>
+
+    <div class="app-interface" id="main">
+        <header class="header-hud">
+            <div class="logo-box">ENDYARA MARQUES</div>
+        </header>
+
+        <div id="home-content">
+            <main class="hero">
+                <div class="balanca-wrap">
+                    <img src=" https://raw.githubusercontent.com/nosleoj/Img/refs/heads/main/file_00000000b2a4720ebf76527a1a2a0ea3%20(1).png" alt="Justiça" class="balanca-img">
+                </div>
+                <h1>ADVOGADA </h1>
+                <div class="categories">
+                    <a href="https://wa.me/5531985902470?text=Olá Dra. Endyara, gostaria de falar sobre CIVIL." target="_blank" style="text-decoration:none; color:inherit;">
+                        <div class="card-neu"><h3>CIVIL</h3><p>Proteção de ativos e contratos estratégicos.</p></div>
+                    </a>
+                    <a href="https://wa.me/5531985902470?text=Olá Dra. Endyara, gostaria de falar sobre FAMÍLIA." target="_blank" style="text-decoration:none; color:inherit;">
+                        <div class="card-neu"><h3>FAMÍLIA</h3><p>Planejamento sucessório e resoluções sigilosas.</p></div>
+                    </a>
+                    <a href="https://wa.me/5531985902470?text=Olá Dra. Endyara, gostaria de falar sobre TRABALHISTA." target="_blank" style="text-decoration:none; color:inherit;">
+                        <div class="card-neu"><h3>TRABALHISTA</h3><p>Defesa corporativa estratégica e gestão de passivos.</p></div>
+                    </a>
+                    <a href="https://wa.me/5531985902470?text=Olá Dra. Endyara, gostaria de falar sobre CRIMINAL." target="_blank" style="text-decoration:none; color:inherit;">
+                        <div class="card-neu"><h3>CRIMINAL</h3><p>Defesa especializada e acompanhamento técnico.</p></div>
+                    </a>
+                </div>
+            </main>
+        </div>
+
+        <div id="sobre" class="detail-view">
+            <div class="text-block">
+                <h2>SOBRE MIM</h2>
+                <p>Sou <strong>Endyara Marques</strong>, advogada com 8 anos de experiência.</p>
+            </div>
+        </div>
+        <div id="civil" class="detail-view"><div class="text-block"><h2>CIVIL</h2><p>Contratos e proteção patrimonial.</p></div></div>
+        <div id="familia" class="detail-view"><div class="text-block"><h2>FAMÍLIA</h2><p>Divórcios e inventários estratégicos.</p></div></div>
+        <div id="trabalhista" class="detail-view"><div class="text-block"><h2>TRABALHISTA</h2><p>Defesa empresarial preventiva.</p></div></div>
+        <div id="criminal" class="detail-view"><div class="text-block"><h2>CRIMINAL</h2><p>Defesa de alta performance.</p></div></div>
+
+    </div>
+
+    <div class="btn-wa-container">
+        <div class="neon-border"></div>
+        <a href="https://wa.me/5531985902470?text=Olá Dra. Endyara, gostaria de agendar uma consulta." target="_blank" class="btn-wa">
+            <i class="fab fa-whatsapp"></i>
+            <span>CONSULTA</span>
+        </a>
+    </div>
+
+    <script>
+        function toggleMenu() { document.getElementById('sideMenu').classList.toggle('active'); }
+        function showHome() {
+            document.getElementById('home-content').style.display = 'block';
+            document.querySelectorAll('.detail-view').forEach(v => v.style.display = 'none');
+            toggleMenu();
+        }
+        function showDetail(id) {
+            document.getElementById('home-content').style.display = 'none';
+            document.querySelectorAll('.detail-view').forEach(v => v.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+            toggleMenu();
+            window.scrollTo(0,0);
+        }
+
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let dots = [];
+        function initCanvas() {
+            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+            dots = [];
+            for(let i=0; i<15; i++) dots.push({x: Math.random()*canvas.width, y: Math.random()*canvas.height, vx: (Math.random()-0.5)*0.1, vy: (Math.random()-0.5)*0.1});
+        }
+        initCanvas();
+        function render() {
+            ctx.clearRect(0,0,canvas.width, canvas.height);
+            ctx.fillStyle = 'rgba(188, 19, 254, 0.1)';
+            dots.forEach(d => {
+                d.x += d.vx; d.y += d.vy;
+                if(d.x < 0 || d.x > canvas.width) d.vx *= -1;
+                if(d.y < 0 || d.y > canvas.height) d.vy *= -1;
+                ctx.beginPath(); ctx.arc(d.x, d.y, 2, 0, Math.PI*2); ctx.fill();
+            });
+            requestAnimationFrame(render);
+        }
+        render();
+    </script>
+</body>
+  </html>
+  
